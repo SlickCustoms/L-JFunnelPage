@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&amp;J Power Washing Instant Estimate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: "#071426",
+              900: "#0A1C33",
+              800: "#123154"
+            },
+            emerald: {
+              500: "#12B76A",
+              600: "#0E9F5B",
+              700: "#0B7E49"
+            }
+          },
+          fontFamily: {
+            sans: ["'Source Sans 3'", "sans-serif"]
+          },
+          boxShadow: {
+            panel: "0 28px 90px rgba(7, 20, 38, 0.18)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(18, 183, 106, 0.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(18, 49, 84, 0.20), transparent 28%),
+        linear-gradient(180deg, #0a1c33 0%, #071426 100%);
+    }
+
+    .funnel-track {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .focus-ring:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.22);
+    }
+
+    .service-option:has(input:checked),
+    .range-card:has(input:checked) {
+      border-color: #12b76a;
+      background: #ecfdf3;
+      box-shadow: 0 16px 38px rgba(18, 183, 106, 0.14);
+    }
+
+    .service-option,
+    .range-card {
+      min-width: 0;
+    }
+
+    .service-option-label,
+    .range-card span {
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-navy-950 antialiased">
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <aside class="order-last flex flex-col gap-4 xl:col-start-2 xl:row-start-1 xl:order-none xl:sticky xl:top-6 xl:self-start">
+        <div class="rounded-[2rem] bg-white p-5 shadow-panel">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-navy-800">Quick Contact</p>
+          <a href="tel:YOUR_PHONE_NUMBER" class="mt-4 block rounded-2xl bg-emerald-500 px-5 py-5 text-center text-2xl font-black text-white transition hover:bg-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+            Call L&amp;J Now
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61575731896187" target="_blank" rel="noopener noreferrer" class="mt-4 block rounded-2xl bg-blue-600 px-5 py-5 text-center text-2xl font-black text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            Visit Our Facebook
+          </a>
+
+          <div class="mt-6 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-50">
+            <img
+              src="https://assets.cdn.filesafe.space/BibJUiTSfYqw6c8ykJHW/media/69dd58e2e68d42fa04aee624.png"
+              alt="PowerWashing Logo"
+              class="h-32 w-full object-cover sm:h-40"
+            >
+          </div>
+
+          <div class="mt-6 flex gap-4 text-sm font-bold text-slate-600">
+            <button type="button" class="underline decoration-2 underline-offset-4 hover:text-navy-950" data-legal="privacy">
+              Privacy Policy
+            </button>
+            <button type="button" class="underline decoration-2 underline-offset-4 hover:text-navy-950" data-legal="terms">
+              Terms &amp; Conditions
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="overflow-hidden rounded-[2rem] bg-white shadow-panel xl:col-start-1 xl:row-start-1">
+        <header class="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
+          <div class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+            <div class="max-w-3xl">
+              <p class="text-sm font-bold uppercase tracking-[0.24em] text-navy-800">L&amp;J Power Washing</p>
+              <h1 class="mt-2 text-3xl font-black leading-tight text-navy-950 sm:text-4xl lg:text-[2.7rem]">
+                Cut Grime, Save Time &mdash; Get Your 60-Second Instant Estimate
+              </h1>
+              <p class="mt-3 text-lg font-semibold leading-relaxed text-slate-700 sm:text-xl">
+                Fast, easy, and built for clarity. This is an automated, non-binding estimate and final pricing is subject to visual review.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center text-sm font-bold sm:text-base xl:min-w-[340px]">
+              <div class="rounded-2xl bg-navy-950 px-4 py-3 text-white" id="stepChip1">
+                <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">Step 1</span>
+                Intake
+              </div>
+              <div class="rounded-2xl bg-slate-200 px-4 py-3 text-slate-600" id="stepChip2">
+                <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Step 2</span>
+                Pricing
+              </div>
+              <div class="rounded-2xl bg-slate-200 px-4 py-3 text-slate-600" id="stepChip3">
+                <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Step 3</span>
+                Lock In
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="overflow-hidden">
+          <div class="funnel-track flex" id="funnelTrack">
+            <section class="w-full shrink-0 px-5 py-6 sm:px-8 sm:py-8">
+              <div class="rounded-[1.75rem] border-2 border-amber-300 bg-amber-100 px-5 py-4 text-center text-lg font-black text-amber-950 sm:text-xl">
+                &#9888;&#65039; NOTICE: Minimum Service Call is $50.00
+              </div>
+
+              <form id="quoteForm" class="mt-6 space-y-6" novalidate>
+                <div id="formAlert" class="hidden rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-lg font-semibold text-red-700" aria-live="polite"></div>
+
+                <div class="grid gap-5 md:grid-cols-3">
+                  <div>
+                    <label for="name" class="mb-2 block text-xl font-bold text-navy-950">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" class="focus-ring w-full rounded-2xl border-2 border-slate-300 px-5 py-4 text-xl text-navy-950 placeholder:text-slate-400" placeholder="Your full name" required>
+                  </div>
+
+                  <div>
+                    <label for="phone" class="mb-2 block text-xl font-bold text-navy-950">Phone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="14" class="focus-ring w-full rounded-2xl border-2 border-slate-300 px-5 py-4 text-xl text-navy-950 placeholder:text-slate-400" placeholder="(555) 123-4567" required>
+                  </div>
+
+                  <div>
+                    <label for="address" class="mb-2 block text-xl font-bold text-navy-950">Address</label>
+                    <input id="address" name="address" type="text" autocomplete="street-address" class="focus-ring w-full rounded-2xl border-2 border-slate-300 px-5 py-4 text-xl text-navy-950 placeholder:text-slate-400" placeholder="Service address" required>
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend class="mb-3 text-xl font-black text-navy-950">Choose your service</legend>
+                  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <label class="service-option flex cursor-pointer items-start gap-4 rounded-2xl border-2 border-slate-200 px-5 py-4 text-lg font-bold text-navy-950 transition hover:border-emerald-500">
+                      <input type="checkbox" name="services" value="House Washing" data-service="house" class="mt-1 h-6 w-6 shrink-0 rounded border-slate-400 text-emerald-600 focus:ring-emerald-500">
+                      <span class="service-option-label min-w-0 leading-snug">House Washing</span>
+                    </label>
+
+                    <label class="service-option flex cursor-pointer items-start gap-4 rounded-2xl border-2 border-slate-200 px-5 py-4 text-lg font-bold text-navy-950 transition hover:border-emerald-500">
+                      <input type="checkbox" name="services" value="Concrete" data-service="concrete" class="mt-1 h-6 w-6 shrink-0 rounded border-slate-400 text-emerald-600 focus:ring-emerald-500">
+                      <span class="service-option-label min-w-0 leading-snug">Concrete</span>
+                    </label>
+
+                    <label class="service-option flex cursor-pointer items-start gap-4 rounded-2xl border-2 border-slate-200 px-5 py-4 text-lg font-bold text-navy-950 transition hover:border-emerald-500">
+                      <input type="checkbox" name="services" value="Rooftop Washing" data-service="roof" class="mt-1 h-6 w-6 shrink-0 rounded border-slate-400 text-emerald-600 focus:ring-emerald-500">
+                      <span class="service-option-label min-w-0 leading-snug">Rooftop Washing</span>
+                    </label>
+
+                    <label class="service-option flex cursor-pointer items-start gap-4 rounded-2xl border-2 border-slate-200 px-5 py-4 text-lg font-bold text-navy-950 transition hover:border-emerald-500">
+                      <input type="checkbox" name="services" value="Trash Cans" data-service="trash" id="trashService" class="mt-1 h-6 w-6 shrink-0 rounded border-slate-400 text-emerald-600 focus:ring-emerald-500">
+                      <span class="service-option-label min-w-0 leading-snug">Trash Cans</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend class="mb-3 text-xl font-black text-navy-950">Pick your property size</legend>
+                  <div class="grid gap-4 md:grid-cols-2">
+                    <label class="range-card cursor-pointer rounded-[1.75rem] border-2 border-slate-200 p-5 transition hover:border-emerald-500">
+                      <input type="radio" name="sizeRange" value="small" class="sr-only">
+                      <span class="block text-2xl font-black text-navy-950">Small</span>
+                      <span class="mt-1 block text-lg font-semibold text-slate-700">Under 1,500 sq ft</span>
+                      <span class="mt-3 block text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Calculated at 1,500 sq ft</span>
+                    </label>
+
+                    <label class="range-card cursor-pointer rounded-[1.75rem] border-2 border-slate-200 p-5 transition hover:border-emerald-500">
+                      <input type="radio" name="sizeRange" value="medium" class="sr-only">
+                      <span class="block text-2xl font-black text-navy-950">Medium</span>
+                      <span class="mt-1 block text-lg font-semibold text-slate-700">1,500 - 2,500 sq ft</span>
+                      <span class="mt-3 block text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Calculated at 2,500 sq ft</span>
+                    </label>
+
+                    <label class="range-card cursor-pointer rounded-[1.75rem] border-2 border-slate-200 p-5 transition hover:border-emerald-500">
+                      <input type="radio" name="sizeRange" value="large" class="sr-only">
+                      <span class="block text-2xl font-black text-navy-950">Large</span>
+                      <span class="mt-1 block text-lg font-semibold text-slate-700">2,501 - 3,500 sq ft</span>
+                      <span class="mt-3 block text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Calculated at 3,500 sq ft</span>
+                    </label>
+
+                    <label class="range-card cursor-pointer rounded-[1.75rem] border-2 border-slate-200 p-5 transition hover:border-emerald-500">
+                      <input type="radio" name="sizeRange" value="estate" class="sr-only">
+                      <span class="block text-2xl font-black text-navy-950">Estate</span>
+                      <span class="mt-1 block text-lg font-semibold text-slate-700">Over 3,500 sq ft</span>
+                      <span class="mt-3 block text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Calculated at 3,500+ sq ft</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div id="trashCountWrap" class="hidden max-w-sm">
+                  <label for="trashCount" class="mb-2 block text-xl font-bold text-navy-950">How many trash cans?</label>
+                  <input id="trashCount" name="trashCount" type="number" min="1" step="1" inputmode="numeric" class="focus-ring w-full rounded-2xl border-2 border-slate-300 px-5 py-4 text-xl text-navy-950 placeholder:text-slate-400" placeholder="Enter can count">
+                </div>
+
+                <button type="submit" class="w-full rounded-2xl bg-emerald-500 px-6 py-5 text-2xl font-black text-white transition hover:bg-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+                  Get Instant Estimate
+                </button>
+              </form>
+            </section>
+
+            <section class="w-full shrink-0 px-5 py-10 sm:px-8 sm:py-14">
+              <div class="mx-auto max-w-4xl rounded-[2rem] border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.22em] text-emerald-700">Step 2 of 3</p>
+                <h2 class="mt-3 text-3xl font-black text-navy-950 sm:text-5xl">Building your estimate now...</h2>
+                <p id="statusMessage" class="mt-5 min-h-[4rem] text-2xl font-bold leading-snug text-navy-800" aria-live="polite">
+                  Connecting to Satellite...
+                </p>
+
+                <div class="mt-8">
+                  <div class="mb-3 flex items-center justify-between text-lg font-bold text-slate-600">
+                    <span>Estimate Progress</span>
+                    <span id="progressPercent">0%</span>
+                  </div>
+                  <div class="h-7 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div id="progressBar" class="h-full w-0 rounded-full bg-emerald-500 transition-[width] duration-[4000ms] ease-linear"></div>
+                  </div>
+                </div>
+
+                <p class="mt-6 text-xl font-semibold text-slate-600">Please hang tight. This takes about 4 seconds.</p>
+              </div>
+            </section>
+
+            <section class="w-full shrink-0 px-5 py-10 sm:px-8 sm:py-14">
+              <div class="mx-auto max-w-4xl rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+                <div id="resultState">
+                  <p class="text-sm font-bold uppercase tracking-[0.22em] text-emerald-700">Step 3 of 3</p>
+                  <h2 class="mt-3 text-3xl font-black text-navy-950 sm:text-5xl">Your instant estimate is ready</h2>
+                  <p id="serviceSummary" class="mt-5 text-xl font-bold text-slate-700"></p>
+                  <p id="rangeSummary" class="mt-2 text-xl font-bold text-slate-700"></p>
+
+                  <div class="mt-8 rounded-[2rem] bg-navy-950 px-6 py-8 text-white sm:px-8 sm:py-10">
+                    <p class="text-lg font-bold uppercase tracking-[0.2em] text-emerald-300">Estimated Price</p>
+                    <p id="estimateRange" class="mt-4 text-4xl font-black leading-tight sm:text-6xl" aria-live="polite">Estimated Price: $50 - $75</p>
+                  </div>
+
+                  <p id="estimateNote" class="mt-6 text-lg font-semibold leading-relaxed text-slate-600"></p>
+                  <div id="submitAlert" class="mt-5 hidden rounded-2xl border px-5 py-4 text-lg font-semibold" aria-live="polite"></div>
+
+                  <button id="lockInButton" type="button" class="mt-8 w-full rounded-2xl bg-emerald-500 px-6 py-5 text-2xl font-black text-white transition hover:bg-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+                    Send to L&amp;J 
+                  </button>
+
+                  <button id="returnHomeButton" type="button" class="mt-4 w-full rounded-2xl border-2 border-navy-950 bg-white px-6 py-5 text-2xl font-black text-navy-950 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-navy-950/10">
+                    Return to Home
+                  </button>
+                </div>
+
+                <div id="successState" class="hidden text-center">
+                  <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-500 text-5xl font-black text-white">&#10003;</div>
+                  <h2 class="mt-6 text-3xl font-black text-navy-950 sm:text-5xl">Details sent!</h2>
+                  <p class="mt-4 text-2xl font-semibold leading-relaxed text-slate-700">
+                    L&amp;J will call you from a local NC number shortly to confirm.
+                  </p>
+
+                  <button id="successReturnHomeButton" type="button" class="mt-8 w-full rounded-2xl border-2 border-navy-950 bg-white px-6 py-5 text-2xl font-black text-navy-950 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-navy-950/10">
+                    Return to Home
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="border-t border-slate-200 bg-slate-50 px-6 py-5 text-sm font-semibold leading-relaxed text-slate-600 sm:px-8">
+          By clicking, you agree to our
+          <button type="button" class="font-black text-navy-950 underline decoration-2 underline-offset-4" data-legal="terms">
+            Terms &amp; Conditions
+          </button>.
+          We use your data solely for quoting purposes. Non-binding estimate subject to visual review.
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="legalModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 px-4 py-6" hidden>
+    <div class="w-full max-w-2xl rounded-[2rem] bg-white p-6 shadow-panel sm:p-8" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-emerald-700">Legal Information</p>
+          <h2 id="legalModalTitle" class="mt-2 text-3xl font-black text-navy-950">Terms &amp; Conditions</h2>
+        </div>
+        <button id="closeLegalModalButton" type="button" class="focus-ring rounded-full border border-slate-300 px-4 py-2 text-base font-black text-navy-950">
+          Close
+        </button>
+      </div>
+
+      <div id="legalModalBody" class="mt-6 space-y-4 text-lg font-semibold leading-relaxed text-slate-700"></div>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "YOUR_GHL_WEBHOOK_URL";
+    const RANGE_OPTIONS = {
+      small: {
+        key: "small",
+        label: "Small",
+        description: "Under 1,500 sq ft",
+        pricingSqft: 1500,
+        contactForQuote: false
+      },
+      medium: {
+        key: "medium",
+        label: "Medium",
+        description: "1,500 - 2,500 sq ft",
+        pricingSqft: 2500,
+        contactForQuote: false
+      },
+      large: {
+        key: "large",
+        label: "Large",
+        description: "2,501 - 3,500 sq ft",
+        pricingSqft: 3500,
+        contactForQuote: false
+      },
+      estate: {
+        key: "estate",
+        label: "Estate",
+        description: "Over 3,500 sq ft",
+        pricingSqft: null,
+        contactForQuote: true
+      }
+    };
+
+    const STATUS_MESSAGES = [
+      "Connecting to Satellite...",
+      "Analyzing Surface Areas...",
+      "Applying L&J Precision Pricing...",
+      "Finalizing Estimate..."
+    ];
+
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: "Privacy Policy",
+        body: [
+          "We collect the information you submit strictly to prepare, communicate, and follow up on your quote request.",
+          "Your contact details are used only by L&J Power Washing for quoting, scheduling, and service-related communication.",
+          "This estimate tool is for convenience only. Submitted data is not sold and is handled solely for customer service purposes."
+        ]
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: [
+          "Instant estimates are automated, non-binding pricing ranges and may change after visual review of the property.",
+          "Minimum service call pricing starts at $50.00. Estate-sized properties may require a custom quote before scheduling.",
+          "Submitting this form gives L&J Power Washing permission to contact you regarding your requested quote."
+        ]
+      }
+    };
+
+    const currency = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    });
+
+    const funnelTrack = document.getElementById("funnelTrack");
+    const form = document.getElementById("quoteForm");
+    const formAlert = document.getElementById("formAlert");
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+    const addressInput = document.getElementById("address");
+    const trashService = document.getElementById("trashService");
+    const trashCountWrap = document.getElementById("trashCountWrap");
+    const trashCountInput = document.getElementById("trashCount");
+    const statusMessage = document.getElementById("statusMessage");
+    const progressBar = document.getElementById("progressBar");
+    const progressPercent = document.getElementById("progressPercent");
+    const stepChip1 = document.getElementById("stepChip1");
+    const stepChip2 = document.getElementById("stepChip2");
+    const stepChip3 = document.getElementById("stepChip3");
+    const serviceSummary = document.getElementById("serviceSummary");
+    const rangeSummary = document.getElementById("rangeSummary");
+    const estimateRange = document.getElementById("estimateRange");
+    const estimateNote = document.getElementById("estimateNote");
+    const submitAlert = document.getElementById("submitAlert");
+    const lockInButton = document.getElementById("lockInButton");
+    const returnHomeButton = document.getElementById("returnHomeButton");
+    const successReturnHomeButton = document.getElementById("successReturnHomeButton");
+    const resultState = document.getElementById("resultState");
+    const successState = document.getElementById("successState");
+    const legalModal = document.getElementById("legalModal");
+    const legalModalTitle = document.getElementById("legalModalTitle");
+    const legalModalBody = document.getElementById("legalModalBody");
+    const closeLegalModalButton = document.getElementById("closeLegalModalButton");
+    const isEmbedded = window.self !== window.top || Boolean(window.frameElement);
+
+    const state = {
+      payload: null,
+      estimate: null,
+      progressTimer: null,
+      statusTimer: null,
+      stepTimeout: null
+    };
+
+    function setChipState(element, stepNumber, currentStep, label) {
+      if (currentStep === stepNumber) {
+        element.className = "rounded-2xl bg-navy-950 px-4 py-3 text-white";
+        element.innerHTML = '<span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">Step ' + stepNumber + "</span>" + label;
+        return;
+      }
+
+      if (currentStep > stepNumber) {
+        element.className = "rounded-2xl bg-navy-800 px-4 py-3 text-white";
+        element.innerHTML = '<span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">Step ' + stepNumber + "</span>" + label;
+        return;
+      }
+
+      element.className = "rounded-2xl bg-slate-200 px-4 py-3 text-slate-600";
+      element.innerHTML = '<span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Step ' + stepNumber + "</span>" + label;
+    }
+
+    function setStep(stepNumber) {
+      const stepOffset = (stepNumber - 1) * 100;
+      funnelTrack.style.transform = "translateX(-" + stepOffset + "%)";
+      setChipState(stepChip1, 1, stepNumber, "Intake");
+      setChipState(stepChip2, 2, stepNumber, "Pricing");
+      setChipState(stepChip3, 3, stepNumber, "Lock In");
+      syncEmbedHeight();
+    }
+
+    function clearThinkingTimers() {
+      if (state.progressTimer) {
+        window.clearInterval(state.progressTimer);
+      }
+
+      if (state.statusTimer) {
+        window.clearInterval(state.statusTimer);
+      }
+
+      if (state.stepTimeout) {
+        window.clearTimeout(state.stepTimeout);
+      }
+
+      state.progressTimer = null;
+      state.statusTimer = null;
+      state.stepTimeout = null;
+    }
+
+    function clearFormAlert() {
+      formAlert.classList.add("hidden");
+      formAlert.textContent = "";
+    }
+
+    function showFormAlert(message) {
+      formAlert.textContent = message;
+      formAlert.classList.remove("hidden");
+    }
+
+    function showSubmitAlert(message) {
+      submitAlert.textContent = message;
+      submitAlert.className = "mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-lg font-semibold text-red-700";
+      submitAlert.classList.remove("hidden");
+      syncEmbedHeight();
+    }
+
+    function getDocumentHeight() {
+      return Math.max(
+        document.body.scrollHeight,
+        document.body.offsetHeight,
+        document.documentElement.scrollHeight,
+        document.documentElement.offsetHeight,
+        document.documentElement.clientHeight
+      );
+    }
+
+    function syncEmbedHeight() {
+      if (!isEmbedded) {
+        return;
+      }
+
+      const height = getDocumentHeight();
+
+      try {
+        document.documentElement.style.overflowY = "visible";
+        document.body.style.overflowY = "visible";
+
+        if (window.frameElement) {
+          window.frameElement.style.height = height + "px";
+          window.frameElement.style.minHeight = height + "px";
+          window.frameElement.style.display = "block";
+          window.frameElement.style.overflow = "visible";
+        }
+      } catch (error) {
+        // Ignore cross-origin frame access failures.
+      }
+
+      try {
+        window.parent.postMessage({
+          type: "embed-height",
+          source: "lj-power-washing-funnel",
+          height: height
+        }, "*");
+        window.parent.postMessage({ type: "iframe-resize", height: height }, "*");
+        window.parent.postMessage({ type: "setHeight", height: height }, "*");
+      } catch (error) {
+        // Ignore parent messaging failures.
+      }
+    }
+
+    function getPhoneDigits(value) {
+      return value.replace(/\D/g, "").slice(0, 10);
+    }
+
+    function formatPhoneNumber(value) {
+      const digits = getPhoneDigits(value);
+
+      if (digits.length < 4) {
+        return digits;
+      }
+
+      if (digits.length < 7) {
+        return "(" + digits.slice(0, 3) + ") " + digits.slice(3);
+      }
+
+      return "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    }
+
+    function toggleTrashCount() {
+      if (trashService.checked) {
+        trashCountWrap.classList.remove("hidden");
+        trashCountInput.required = true;
+        return;
+      }
+
+      trashCountWrap.classList.add("hidden");
+      trashCountInput.required = false;
+      trashCountInput.value = "";
+    }
+
+    function getSelectedServices() {
+      return Array.from(form.querySelectorAll('input[name="services"]:checked'));
+    }
+
+    function getSelectedRange() {
+      const selected = form.querySelector('input[name="sizeRange"]:checked');
+      return selected ? RANGE_OPTIONS[selected.value] : null;
+    }
+
+    function validateStepOne() {
+      clearFormAlert();
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const address = addressInput.value.trim();
+      const services = getSelectedServices();
+      const selectedRange = getSelectedRange();
+
+      if (!name || !phone || !address) {
+        showFormAlert("Please fill in your name, phone, and address.");
+        return false;
+      }
+
+      if (getPhoneDigits(phone).length !== 10) {
+        showFormAlert("Please enter a full 10-digit phone number.");
+        return false;
+      }
+
+      if (!services.length) {
+        showFormAlert("Please choose at least one service.");
+        return false;
+      }
+
+      if (!selectedRange) {
+        showFormAlert("Please select a property size range.");
+        return false;
+      }
+
+      if (trashService.checked && !(Number.parseInt(trashCountInput.value, 10) > 0)) {
+        showFormAlert("Please enter how many trash cans need cleaning.");
+        return false;
+      }
+
+      return true;
+    }
+
+    function buildEstimate() {
+      const services = getSelectedServices();
+      const selectedRange = getSelectedRange();
+      const trashCanCount = trashService.checked ? Number.parseInt(trashCountInput.value, 10) || 0 : 0;
+      const houseSelected = services.some((service) => service.dataset.service === "house");
+      const concreteSelected = services.some((service) => service.dataset.service === "concrete");
+      const roofSelected = services.some((service) => service.dataset.service === "roof");
+
+      if (selectedRange.contactForQuote) {
+        return {
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          address: addressInput.value.trim(),
+          services: services.map((service) => service.value),
+          rangeKey: selectedRange.key,
+          rangeLabel: selectedRange.label,
+          rangeDescription: selectedRange.description,
+          pricingSqft: null,
+          trashCanCount,
+          rawTotal: null,
+          finalBase: null,
+          finalHigh: null,
+          minimumApplied: false,
+          contactForQuote: true
+        };
+      }
+
+      let rawTotal = 0;
+      const pricingSqft = selectedRange.pricingSqft;
+
+      if (houseSelected) {
+        rawTotal += pricingSqft * 0.20;
+      }
+
+      if (concreteSelected) {
+        rawTotal += pricingSqft * 0.18;
+      }
+
+      if (roofSelected) {
+        rawTotal += pricingSqft * 0.28;
+      }
+
+      if (trashService.checked) {
+        rawTotal += trashCanCount * 10;
+      }
+
+      const finalBase = Math.max(rawTotal, 50);
+      const finalHigh = finalBase + 25;
+
+      return {
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        address: addressInput.value.trim(),
+        services: services.map((service) => service.value),
+        rangeKey: selectedRange.key,
+        rangeLabel: selectedRange.label,
+        rangeDescription: selectedRange.description,
+        pricingSqft,
+        trashCanCount,
+        rawTotal,
+        finalBase,
+        finalHigh,
+        minimumApplied: rawTotal < 50,
+        contactForQuote: false
+      };
+    }
+
+    function updateProgress(percent) {
+      const wholePercent = Math.round(percent);
+      progressPercent.textContent = wholePercent + "%";
+    }
+
+    function startThinkingPhase(estimate) {
+      clearThinkingTimers();
+      setStep(2);
+      progressBar.style.width = "0%";
+      progressPercent.textContent = "0%";
+      statusMessage.textContent = STATUS_MESSAGES[0];
+
+      requestAnimationFrame(function () {
+        progressBar.style.width = "100%";
+      });
+
+      const startedAt = performance.now();
+      let statusIndex = 0;
+
+      state.progressTimer = window.setInterval(function () {
+        const elapsed = performance.now() - startedAt;
+        const percent = Math.min((elapsed / 4000) * 100, 100);
+        updateProgress(percent);
+      }, 100);
+
+      state.statusTimer = window.setInterval(function () {
+        statusIndex += 1;
+        if (statusIndex < STATUS_MESSAGES.length) {
+          statusMessage.textContent = STATUS_MESSAGES[statusIndex];
+        }
+      }, 1000);
+
+      state.stepTimeout = window.setTimeout(function () {
+        clearThinkingTimers();
+        progressBar.style.width = "100%";
+        progressPercent.textContent = "100%";
+        showResult(estimate);
+      }, 4000);
+    }
+
+    function showResult(estimate) {
+      state.estimate = estimate;
+
+      state.payload = {
+        contact: {
+          name: estimate.name,
+          phone: estimate.phone,
+          address: estimate.address
+        },
+        services: estimate.services,
+        selected_range: {
+          key: estimate.rangeKey,
+          label: estimate.rangeLabel,
+          description: estimate.rangeDescription,
+          pricing_sqft: estimate.pricingSqft
+        },
+        trash_can_count: estimate.trashCanCount,
+        raw_total: estimate.rawTotal === null ? null : Number(estimate.rawTotal.toFixed(2)),
+        final_estimate: estimate.finalBase === null ? null : Number(estimate.finalBase.toFixed(2)),
+        estimate_high: estimate.finalHigh === null ? null : Number(estimate.finalHigh.toFixed(2)),
+        minimum_applied: estimate.minimumApplied,
+        contact_for_quote: estimate.contactForQuote,
+        final_estimate_text: estimate.contactForQuote
+          ? "Contact for Quote"
+          : currency.format(estimate.finalBase) + " - " + currency.format(estimate.finalHigh),
+        submitted_at: new Date().toISOString(),
+        source: "L&J Power Washing Instant Estimate Funnel"
+      };
+
+      serviceSummary.textContent = "Services: " + estimate.services.join(", ");
+      rangeSummary.textContent = "Selected range: " + estimate.rangeLabel + " (" + estimate.rangeDescription + ")";
+
+      if (estimate.contactForQuote) {
+        estimateRange.textContent = "Estimated Price: Contact for Quote";
+        estimateNote.textContent = "Estate-sized properties require a custom visual review before L&J can lock in pricing. Your details will still be sent right away.";
+      } else {
+        estimateRange.textContent = "Estimated Price: " + currency.format(estimate.finalBase) + " - " + currency.format(estimate.finalHigh);
+
+        if (estimate.minimumApplied) {
+          estimateNote.textContent = "The $50.00 minimum service call has been applied to this estimate.";
+        } else {
+          estimateNote.textContent = "This range is based on the top of your selected size range and will be confirmed after visual review.";
+        }
+      }
+
+      submitAlert.className = "mt-5 hidden rounded-2xl border px-5 py-4 text-lg font-semibold";
+      submitAlert.classList.add("hidden");
+      submitAlert.textContent = "";
+      resultState.classList.remove("hidden");
+      successState.classList.add("hidden");
+      lockInButton.disabled = false;
+      lockInButton.textContent = "Send to L&J";
+      setStep(3);
+      syncEmbedHeight();
+    }
+
+    async function sendToWebhook() {
+      if (!state.payload) {
+        return;
+      }
+
+      lockInButton.disabled = true;
+      lockInButton.textContent = "Sending Details...";
+      submitAlert.classList.add("hidden");
+
+      try {
+        if (WEBHOOK_URL === "YOUR_GHL_WEBHOOK_URL") {
+          await new Promise(function (resolve) {
+            window.setTimeout(resolve, 900);
+          });
+        } else {
+          const response = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(state.payload)
+          });
+
+          if (!response.ok) {
+            throw new Error("Webhook request failed.");
+          }
+        }
+
+        resultState.classList.add("hidden");
+        successState.classList.remove("hidden");
+        syncEmbedHeight();
+      } catch (error) {
+        showSubmitAlert("We could not send the details right now. Please replace the webhook URL and try again.");
+        lockInButton.disabled = false;
+        lockInButton.textContent = "Send to L&J";
+      }
+    }
+
+    function resetFunnel() {
+      clearThinkingTimers();
+      form.reset();
+      clearFormAlert();
+      submitAlert.className = "mt-5 hidden rounded-2xl border px-5 py-4 text-lg font-semibold";
+      submitAlert.classList.add("hidden");
+      submitAlert.textContent = "";
+      statusMessage.textContent = STATUS_MESSAGES[0];
+      progressBar.style.width = "0%";
+      progressPercent.textContent = "0%";
+      serviceSummary.textContent = "";
+      rangeSummary.textContent = "";
+      estimateRange.textContent = "Estimated Price: $50 - $75";
+      estimateNote.textContent = "";
+      resultState.classList.remove("hidden");
+      successState.classList.add("hidden");
+      lockInButton.disabled = false;
+      lockInButton.textContent = "Send to L&J";
+      state.payload = null;
+      state.estimate = null;
+      toggleTrashCount();
+      setStep(1);
+      nameInput.focus();
+      syncEmbedHeight();
+    }
+
+    function openLegalModal(type) {
+      const content = LEGAL_CONTENT[type];
+      if (!content) {
+        return;
+      }
+
+      legalModalTitle.textContent = content.title;
+      legalModalBody.innerHTML = content.body.map(function (paragraph) {
+        return "<p>" + paragraph + "</p>";
+      }).join("");
+      legalModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeLegalModalButton.focus();
+      syncEmbedHeight();
+    }
+
+    function closeLegalModal() {
+      legalModal.hidden = true;
+      document.body.style.overflow = "";
+      syncEmbedHeight();
+    }
+
+    trashService.addEventListener("change", toggleTrashCount);
+
+    phoneInput.addEventListener("input", function () {
+      phoneInput.value = formatPhoneNumber(phoneInput.value);
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!validateStepOne()) {
+        return;
+      }
+
+      const estimate = buildEstimate();
+      startThinkingPhase(estimate);
+    });
+
+    lockInButton.addEventListener("click", function () {
+      sendToWebhook();
+    });
+
+    returnHomeButton.addEventListener("click", function () {
+      resetFunnel();
+    });
+
+    successReturnHomeButton.addEventListener("click", function () {
+      resetFunnel();
+    });
+
+    document.querySelectorAll("[data-legal]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        openLegalModal(button.dataset.legal);
+      });
+    });
+
+    closeLegalModalButton.addEventListener("click", function () {
+      closeLegalModal();
+    });
+
+    legalModal.addEventListener("click", function (event) {
+      if (event.target === legalModal) {
+        closeLegalModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !legalModal.hidden) {
+        closeLegalModal();
+      }
+    });
+
+    if (isEmbedded && window.ResizeObserver) {
+      const resizeObserver = new ResizeObserver(function () {
+        syncEmbedHeight();
+      });
+
+      resizeObserver.observe(document.body);
+      resizeObserver.observe(document.documentElement);
+    }
+
+    if (isEmbedded) {
+      window.addEventListener("load", function () {
+        syncEmbedHeight();
+      });
+
+      window.addEventListener("resize", function () {
+        syncEmbedHeight();
+      });
+
+      window.setTimeout(syncEmbedHeight, 150);
+      window.setTimeout(syncEmbedHeight, 600);
+      window.setTimeout(syncEmbedHeight, 1200);
+    }
+
+    resetFunnel();
+  </script>
+</body>
+</html>
